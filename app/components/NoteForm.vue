@@ -3,6 +3,7 @@ import type { FormSubmitEvent } from '@nuxt/ui'
 import type { NewNoteInput } from '~/utils/notes'
 
 const { createNote } = useNotes()
+const { indexNotes } = useNoteIndexing()
 const { getAiUsage } = useAiUsage()
 // Shown before the user writes; the server still enforces the limit.
 const { data: usage } = useAsyncData('ai-usage', () => getAiUsage(), { server: false })
@@ -29,6 +30,7 @@ async function onSubmit(event: FormSubmitEvent<NewNoteInput>) {
   try {
     const note = newNoteSchema.parse(event.data)
     const id = await createNote({ ...note, mode: mode.value })
+    indexNotes({ force: true })
     if (intent.value === 'process') {
       // The note's page starts processing and shows the result.
       await navigateTo(`/notes/${id}?process=1`)

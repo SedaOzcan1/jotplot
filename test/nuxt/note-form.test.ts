@@ -3,15 +3,17 @@ import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import NoteForm from '~/components/NoteForm.vue'
 
-const { notesMock, navigateToMock, usageMock } = vi.hoisted(() => ({
+const { notesMock, navigateToMock, usageMock, indexingMock } = vi.hoisted(() => ({
   notesMock: { createNote: vi.fn(), listNotes: vi.fn() },
   navigateToMock: vi.fn(),
   usageMock: { getAiUsage: vi.fn() },
+  indexingMock: { indexNotes: vi.fn() },
 }))
 
 mockNuxtImport('useNotes', () => () => notesMock)
 mockNuxtImport('navigateTo', () => navigateToMock)
 mockNuxtImport('useAiUsage', () => () => usageMock)
+mockNuxtImport('useNoteIndexing', () => () => indexingMock)
 
 type Wrapper = Awaited<ReturnType<typeof mountSuspended>>
 
@@ -54,6 +56,7 @@ describe('NoteForm', () => {
 
     expect(wrapper.text()).toContain('Not metnini yaz ya da yapıştır.')
     expect(notesMock.createNote).not.toHaveBeenCalled()
+    expect(indexingMock.indexNotes).not.toHaveBeenCalled()
   })
 
   it('saves the trimmed note in the current mode and returns to the notes list', async () => {
@@ -67,6 +70,8 @@ describe('NoteForm', () => {
       text: 'Ayşe raporu cumaya hazırlayacak.',
       mode: 'work',
     })
+    // The new note becomes searchable for questions right away.
+    expect(indexingMock.indexNotes).toHaveBeenCalledWith({ force: true })
     expect(navigateToMock).toHaveBeenCalledWith('/notes')
   })
 

@@ -47,6 +47,10 @@ const {
   refresh,
 } = useAsyncData('notes', () => listNotes(filters.value), { server: false, watch: [filters] })
 
+// Notes added or changed since the last visit become searchable for questions in the background.
+const { indexNotes } = useNoteIndexing()
+onMounted(() => indexNotes())
+
 /** Pages loaded with "Daha fazla göster" after the first one. */
 const morePages = ref<NoteListItem[]>([])
 const loadingMore = ref(false)

@@ -35,14 +35,14 @@ export type Database = {
                   ]
                 },"chunks": {
                   Row: {
-                    "chunk_index": number,"content": string,"created_at": string,"embedding": string | null,"id": string,"source_id": string,"user_id": string
+                    "chunk_index": number,"content": string,"created_at": string,"embedding": string,"id": string,"source_id": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "chunk_index": number,"content": string,"created_at"?: string,"embedding"?: string | null,"id"?: string,"source_id": string,"user_id"?: string
+                    "chunk_index": number,"content": string,"created_at"?: string,"embedding": string,"id"?: string,"source_id": string,"user_id"?: string
                   }
                   Update: {
-                    "chunk_index"?: number,"content"?: string,"created_at"?: string,"embedding"?: string | null,"id"?: string,"source_id"?: string,"user_id"?: string
+                    "chunk_index"?: number,"content"?: string,"created_at"?: string,"embedding"?: string,"id"?: string,"source_id"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -69,14 +69,14 @@ isOneToOne: false
                   ]
                 },"sources": {
                   Row: {
-                    "consent_confirmed_at": string | null,"created_at": string,"id": string,"mode": string,"raw_text": string | null,"status": string,"storage_path": string | null,"title": string | null,"type": string,"updated_at": string,"user_id": string
+                    "consent_confirmed_at": string | null,"created_at": string,"id": string,"indexed_at": string | null,"mode": string,"raw_text": string | null,"status": string,"storage_path": string | null,"title": string | null,"type": string,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "consent_confirmed_at"?: string | null,"created_at"?: string,"id"?: string,"mode"?: string,"raw_text"?: string | null,"status"?: string,"storage_path"?: string | null,"title"?: string | null,"type": string,"updated_at"?: string,"user_id"?: string
+                    "consent_confirmed_at"?: string | null,"created_at"?: string,"id"?: string,"indexed_at"?: string | null,"mode"?: string,"raw_text"?: string | null,"status"?: string,"storage_path"?: string | null,"title"?: string | null,"type": string,"updated_at"?: string,"user_id"?: string
                   }
                   Update: {
-                    "consent_confirmed_at"?: string | null,"created_at"?: string,"id"?: string,"mode"?: string,"raw_text"?: string | null,"status"?: string,"storage_path"?: string | null,"title"?: string | null,"type"?: string,"updated_at"?: string,"user_id"?: string
+                    "consent_confirmed_at"?: string | null,"created_at"?: string,"id"?: string,"indexed_at"?: string | null,"mode"?: string,"raw_text"?: string | null,"status"?: string,"storage_path"?: string | null,"title"?: string | null,"type"?: string,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -149,14 +149,14 @@ isOneToOne: false
                   ]
                 },"usage": {
                   Row: {
-                    "ai_requests": number,"cost_usd": number,"created_at": string,"id": string,"period": string,"stt_minutes": number,"tokens_in": number,"tokens_out": number,"user_id": string
+                    "ai_requests": number,"cost_usd": number,"created_at": string,"embedding_tokens": number,"id": string,"period": string,"stt_minutes": number,"tokens_in": number,"tokens_out": number,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "ai_requests"?: number,"cost_usd"?: number,"created_at"?: string,"id"?: string,"period": string,"stt_minutes"?: number,"tokens_in"?: number,"tokens_out"?: number,"user_id"?: string
+                    "ai_requests"?: number,"cost_usd"?: number,"created_at"?: string,"embedding_tokens"?: number,"id"?: string,"period": string,"stt_minutes"?: number,"tokens_in"?: number,"tokens_out"?: number,"user_id"?: string
                   }
                   Update: {
-                    "ai_requests"?: number,"cost_usd"?: number,"created_at"?: string,"id"?: string,"period"?: string,"stt_minutes"?: number,"tokens_in"?: number,"tokens_out"?: number,"user_id"?: string
+                    "ai_requests"?: number,"cost_usd"?: number,"created_at"?: string,"embedding_tokens"?: number,"id"?: string,"period"?: string,"stt_minutes"?: number,"tokens_in"?: number,"tokens_out"?: number,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -181,8 +181,16 @@ isOneToOne: false
               "period": string,"plan": string,"request_limit": number,"stt_minute_limit": number,"stt_minutes": number,"used": number
             }[]
                            },
+"notes_to_index":
+{ Args: { "p_limit"?: number }; Returns: {
+              "id": string,"text": string,"title": string
+            }[]
+                           },
 "record_ai_usage":
 { Args: { "p_cost_usd": number,"p_tokens_in": number,"p_tokens_out": number,"p_user_id": string }; Returns: undefined
+                           },
+"record_embedding_usage":
+{ Args: { "p_cost_usd": number,"p_tokens": number,"p_user_id": string }; Returns: undefined
                            },
 "record_stt_usage":
 { Args: { "p_cost_usd": number,"p_minutes": number,"p_user_id": string }; Returns: undefined
@@ -193,6 +201,9 @@ isOneToOne: false
 "reserve_ai_request":
 { Args: { "p_user_id": string }; Returns: boolean
                            },
+"save_note_chunks":
+{ Args: { "p_chunks": Json,"p_source_id": string,"p_user_id": string }; Returns: undefined
+                           },
 "search_normalize":
 { Args: { "p_text": string }; Returns: string
                            },
@@ -201,6 +212,7 @@ isOneToOne: false
               "consent_confirmed_at": string | null,
 "created_at": string,
 "id": string,
+"indexed_at": string | null,
 "mode": string,
 "raw_text": string | null,
 "status": string,
