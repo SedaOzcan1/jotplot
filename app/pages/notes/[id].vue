@@ -95,6 +95,13 @@ watch(
 )
 onBeforeUnmount(() => clearInterval(pollTimer))
 
+// The note becomes searchable for questions once its text, transcript, or PDF text is ready.
+const { indexNotes } = useNoteIndexing()
+const hasText = computed(() => !!note.value && !awaitingSource.value)
+watch(hasText, (ready, before) => indexNotes({ force: ready && before === false }), {
+  immediate: true,
+})
+
 const showFailure = computed(
   () =>
     !processing.value &&

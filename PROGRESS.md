@@ -37,8 +37,11 @@ Faz 3 — questions over notes and PDFs (in progress).
 - [x] T2.5 Transcript with an audio player on the note page.
 - [x] Complete T2.1–T2.5 as tracked in `PROJECT.md`.
 - [x] T3.1 PDF upload and text extraction.
+- [x] T3.2 Chunking and embeddings.
 
 ## Latest Update
+
+2026-12-03: T3.2 is done. The `index-notes` Edge Function cuts the text of notes, PDF texts, and transcripts into chunks of about 1,200 characters (200 overlapping), embeds them with Voyage `voyage-4`, and saves them in `chunks` (`vector(1024)` with a cosine HNSW index). Each call handles up to 10 notes and says whether more are waiting; a note is indexed again when its text changes. The app starts it in the background after a note is saved, when a note's text becomes ready, and when the notes list opens; failures are silent and picked up on the next call. Embedding tokens and their cost go to `usage`. A local run with two synthetic notes made 5 chunks in about 3 seconds for about $0.0001. Next: T3.3, similarity search.
 
 2026-11-24: T3.1 is done. The "Dosya yükle" tab takes PDFs up to 10 MB as well as recordings; PDFs need no consent step and are named after their file when no title is written. The `extract-pdf` Edge Function reads the text with `unpdf` (up to 100 pages) as soon as the note page opens and saves it as the note's text, so PDFs show up in search. Scanned, damaged, or too long PDFs get a clear reason. The note page has "PDF’i aç" and the PDF's text; "Görevleri çıkar" works on it when the user asks. Next: T3.2, chunking and embeddings (the embedding provider is still an open decision).
 
